@@ -267,7 +267,8 @@ module.exports = function(clientIO) {
         try {
             const tokenValue = await userUtils.getTokenFromRequest(req)
             const userData = await encryptionUtils.getTokenValue(tokenValue)
-            const result = await orderService.placeOrder(userData.client_id)
+            const userAddress = req.body.address
+            const result = await orderService.placeOrder(userData.client_id, userAddress)
 
             res.status(200).json(result)
         } catch (err) {

@@ -23,14 +23,13 @@ async function getOrderSummary(user_id) {
 
 }
 
-async function placeOrder(user_id, user_cart) {
+async function placeOrder(user_id, user_address) {
 
     let result = { success: false, message: "Error encountered while placing order." };
     const cartKey = `cart:${user_id}`;
     const cart = await redis.hgetall(cartKey);
     try {
-        const orderData = await postEndpoint('dropsell_app.api.transaction.create_purchase_order', {user_id: user_id, user_cart: cart})
-        console.log("Order Data:", orderData);
+        const orderData = await postEndpoint('dropsell_app.api.transaction.create_purchase_order', {user_id: user_id, user_cart: cart, user_address: user_address})
         if (orderData.success) {
             result.success = true
             result.message = "Order Placed"
